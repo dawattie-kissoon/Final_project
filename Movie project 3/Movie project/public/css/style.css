@@ -1,0 +1,16 @@
+.card {
+    border-radius: 15px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card-title {
+    color: #212529;
+}
+
+body {
+    background-color: #f8f9fa;
+}

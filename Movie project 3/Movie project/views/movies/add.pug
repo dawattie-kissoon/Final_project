@@ -1,0 +1,55 @@
+extends ../layout
+
+block content
+
+    h1 Add Movie
+
+
+    form(method="POST" action="/movies/add")
+
+        label Movie Name
+        input.form-control(
+            type="text"
+            name="name"
+        )
+
+
+        label Description
+        textarea.form-control(
+            name="description"
+        )
+
+
+        label Year
+        input.form-control(
+            type="number"
+            name="year"
+        )
+
+
+        label Genres
+        input.form-control(
+            type="text"
+            name="genres"
+        )
+
+
+        label Rating
+        input.form-control(
+            type="number"
+            name="rating"
+        )
+
+
+        label Poster URL
+        input.form-control(
+            type="text"
+            name="poster"
+            placeholder="Paste image URL here"
+        )
+
+
+        br
+
+        button.btn.btn-primary(type="submit")
+            | Add Movie

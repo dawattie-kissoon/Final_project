@@ -1,0 +1,26 @@
+extends ../layout
+
+block content
+
+    h1 Register
+
+    form(method="POST" action="/auth/register")
+
+        .form-group
+            label Username:
+            input.form-control(type="text" name="username")
+
+        .form-group
+            label Email:
+            input.form-control(type="email" name="email")
+
+        .form-group
+            label Password:
+            input.form-control(type="password" name="password")
+
+        button.btn.btn-primary(type="submit") Register
+
+
+    if errors
+        each error in errors
+            p.text-danger= error

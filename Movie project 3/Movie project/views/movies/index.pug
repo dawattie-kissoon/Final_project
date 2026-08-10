@@ -1,0 +1,54 @@
+extends ../layout
+
+block content
+
+    h1.text-center.mb-4 🎬 Movie Collection
+
+    .row
+
+        each movie in movies
+
+            .col-md-4.mb-4
+
+                .card.shadow.h-100
+                    if movie.poster
+
+                        img.card-img-top(
+                            src=movie.poster
+                            alt=movie.name
+                            
+                        )
+                    else
+                        img.card-img-top(
+                            src="https://via.placeholder.com/300x400?text=No+Image"
+                            alt="No Image Available"
+                        )
+
+                    
+
+
+                    .card-body
+
+                        h3.card-title= movie.name
+
+                        p.card-text
+                            | #{movie.description}
+
+                        p
+                            strong Year:
+                            |  #{movie.year}
+
+                        p
+                            strong Genre:
+                            |  #{movie.genres.join(', ')}
+
+                        p
+                            strong Rating:
+                            span.badge.bg-warning.text-dark.ms-2
+                                | ⭐ #{movie.rating}
+
+
+                        a.btn.btn-primary(
+                            href="/movies/" + movie._id
+                        )
+                            | View Details

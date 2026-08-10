@@ -1,0 +1,55 @@
+extends ../layout
+
+block content
+
+    h1 Edit Movie
+
+
+    form(method="POST" action="/movies/" + movie._id + "/edit")
+
+        label Movie Name
+
+        input.form-control(
+            type="text"
+            name="name"
+            value=movie.name
+        )
+
+
+        label Description
+
+        textarea.form-control(name="description")
+            = movie.description
+
+
+        label Year
+
+        input.form-control(
+            type="number"
+            name="year"
+            value=movie.year
+        )
+
+
+        label Genres
+
+        input.form-control(
+            type="text"
+            name="genres"
+            value=movie.genres
+        )
+
+
+        label Rating
+
+        input.form-control(
+            type="number"
+            name="rating"
+            value=movie.rating
+        )
+
+
+        br
+
+        button.btn.btn-primary(type="submit")
+            | Update Movie
